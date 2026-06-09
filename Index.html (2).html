@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بدائل النشويات | أخصائية التغذية براءة الفراهيد</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1A2BB5;
+      --blue-dk:    #111F8A;
+      --orange:     #EC6B00;
+      --green:      #8BCB2F;
+      --sand:       #DFDAD0;
+      --sand-lt:    #F5F3EF;
+      --white:      #FFFFFF;
+      --ink:        #0D1560;
+      --mid:        #5A5F8A;
+      --radius:     14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--sand-lt);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--blue);
+      color: #fff;
+      padding: 0 0 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 32px 20px;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    /* SVG logo placeholder — the real logo mark from moodboard is a stylized ب */
+    .logo-mark {
+      width: 52px; height: 52px;
+      background: var(--orange);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; right: -4px;
+      width: 14px; height: 14px;
+      background: var(--green);
+      border-radius: 4px;
+    }
+    .logo-text { line-height: 1.25; }
+    .logo-text .t1 { font-size: .78rem; font-weight: 500; opacity: .8; }
+    .logo-text .t2 { font-size: 1rem; font-weight: 700; }
+
+    .header-contact {
+      font-size: .72rem;
+      opacity: .75;
+      text-align: left;
+      direction: ltr;
+    }
+
+    /* green squiggle accent */
+    .header-accent {
+      height: 8px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--orange) 50%, var(--blue-dk) 100%);
+    }
+
+    .header-hero {
+      padding: 36px 32px 44px;
+      position: relative;
+    }
+    .header-hero::before {
+      content: '';
+      position: absolute;
+      top: -40px; left: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(139,203,47,.1);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--orange);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    header h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #fff;
+    }
+    header h1 .accent { color: var(--green); }
+    header p.sub {
+      margin-top: 10px;
+      font-size: .95rem;
+      color: rgba(255,255,255,.78);
+      max-width: 480px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 3px solid var(--sand);
+    }
+    nav a {
+      text-decoration: none;
+      background: var(--sand-lt);
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      font-weight: 700;
+      font-size: .87rem;
+      padding: 7px 22px;
+      border-radius: 100px;
+      transition: background .18s, color .18s;
+    }
+    nav a:hover { background: var(--blue); color: #fff; }
+
+    /* ── SECTIONS ── */
+    .section-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 52px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid var(--blue);
+    }
+    .section-icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .s-blue  { background: var(--blue); }
+    .s-orange{ background: var(--orange); }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .section-header p {
+      font-size: .82rem;
+      color: var(--mid);
+      margin-top: 3px;
+    }
+
+    /* ── CARDS ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 2px solid var(--sand);
+      padding: 20px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: box-shadow .2s, transform .15s, border-color .15s;
+    }
+    .card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 6px 28px rgba(26,43,181,.12);
+      transform: translateY(-3px);
+    }
+    .card .emoji { font-size: 1.7rem; margin-bottom: 4px; }
+    .card .amount {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+    .card .amount.orange { color: var(--orange); }
+    .card .unit {
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--mid);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .card .name {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 6px;
+      border-top: 2px solid var(--sand);
+      padding-top: 8px;
+    }
+    .card .note {
+      font-size: .75rem;
+      color: var(--mid);
+    }
+
+    /* green top-border accent on hover */
+    .card:hover .name { border-color: var(--green); }
+
+    .card.wide { grid-column: span 2; }
+    @media (max-width: 420px) {
+      .card.wide { grid-column: span 1; }
+    }
+
+    /* ── DIVIDER ── */
+    .stripe-divider {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--blue) 0px, var(--blue) 40px,
+        var(--orange) 40px, var(--orange) 80px,
+        var(--green) 80px, var(--green) 120px,
+        var(--sand) 120px, var(--sand) 160px
+      );
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue-dk);
+      color: rgba(255,255,255,.75);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: .82rem;
+    }
+    footer .f-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    footer .f-mark {
+      width: 38px; height: 38px;
+      background: var(--orange);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    footer strong { color: var(--green); }
+    footer a { color: var(--orange); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer .links { margin-top: 10px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 600px) {
+      .header-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .header-hero { padding: 24px 20px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-top">
+    <div class="logo-area">
+      <div class="logo-mark">ب</div>
+      <div class="logo-text">
+        <div class="t1">أخصائية التغذية</div>
+        <div class="t2">براءة الفراهيد</div>
+      </div>
+    </div>
+    <div class="header-contact">
+      @nutrihonor<br>
+      +962 77 916 9692
+    </div>
+  </div>
+  <div class="header-accent"></div>
+  <div class="header-hero">
+    <div class="hero-badge">🌿 دليل التغذية الصحية</div>
+    <h1>بدائل <span class="accent">النشويات</span></h1>
+    <p class="sub">كل الخيارات المتكافئة لحصة الكارب والخبز على الإفطار — اختاري ما يناسبك</p>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#carb">🍚 بدائل الكارب</a>
+  <a href="#bread">🥖 بدائل الخبز على الإفطار</a>
+</nav>
+
+<!-- ══ CARB SECTION ══ -->
+<div class="section-wrap" id="carb">
+  <div class="section-header">
+    <div class="section-icon s-blue">🍚</div>
+    <div>
+      <h2>بدائل الكارب</h2>
+      <p>الكميات التالية متكافئة — اختاري أي خيار يناسبك لوجبتك</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <span class="emoji">🍞</span>
+      <span class="amount">1</span>
+      <span class="unit">شريحة</span>
+      <span class="name">توست أسمر</span>
+      <span class="note">خبز القمح الكامل</span>
+    </div>
+
+    <div class="card">
+      <span class="emoji">🌾</span>
+      <span class="amount">25<small style="font-size:1rem">غ</small></span>
+      <span class="unit">جافة</span>
+      <span class="name">شوفان</span>
+      <span class="note">≈ 5 ملاعق كبيرة</span>
+    </div>
+
+    <div class="card">
+      <span class="emoji">🍚</span>
+      <span class="amount">50<small style="font-size:1rem">غ</small></span>
+      <span class="unit">مطبوخ</span>
+      <span class="name">أرز مطبوخ</span>
+      <span class="note">أبيض أو بني</span>
+    </div>
+
+    <div class="card">
+      <span class="emoji">🥔</span>
+      <span class="amount">80<small style="font-size:1rem">غ</small></span>
+      <span class="unit">مسلوقة</span>
+      <span class="name">بطاطا مسلوقة</span>
+      <span class="note">≈ حبة صغيرة</span>
+    </div>
+  </div>
+</div>
+
+<div class="stripe-divider"></div>
+
+<!-- ══ BREAD SECTION ══ -->
+<div class="section-wrap" id="bread">
+  <div class="section-header">
+    <div class="section-icon s-orange">🥖</div>
+    <div>
+      <h2>بدائل الخبز على الإفطار</h2>
+      <p>كل خيار يعادل حصة خبز واحدة — اختاري ما يتوفر عندك</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <span class="emoji">🫓</span>
+      <span class="amount orange">¼</span>
+      <span class="unit">رغيف كبير</span>
+      <span class="name">خبز عربي أبيض</span>
+    </div>
+
+    <div class="card">
+      <span class="emoji">🫓</span>
+      <span class="amount orange">½</span>
+      <span class="unit">رغيف</span>
+      <span class="name">خبز الريف</span>
+    </div>
+
+    <div class="card wide">
+      <span class="emoji">🍞</span>
+      <span class="amount orange">½</span>
+      <span class="unit">رغيف صغير</span>
+      <span class="name">خبز أسمر أو أبيض صغير</span>
+      <span class="note">أو رغيف أفرنجي · خبز همبرغر · خبز مرقوق</span>
+    </div>
+
+    <div class="card">
+      <span class="emoji">🍞</span>
+      <span class="amount orange">1</span>
+      <span class="unit">حبة</span>
+      <span class="name">توست طري</span>
+    </div>
+
+    <div class="card">
+      <span class="emoji">🥪</span>
+      <span class="amount orange">3</span>
+      <span class="unit">حبات صغيرة</span>
+      <span class="name">توست محمص</span>
+    </div>
+
+    <div class="card">
+      <span class="emoji">🌽</span>
+      <span class="amount orange">½</span>
+      <span class="unit">كوب</span>
+      <span class="name">كورن فلكس</span>
+    </div>
+
+    <div class="card">
+      <span class="emoji">🌾</span>
+      <span class="amount orange">⅓</span>
+      <span class="unit">كوب / 5 ملاعق</span>
+      <span class="name">شوفان</span>
+    </div>
+
+    <div class="card">
+      <span class="emoji">🥔</span>
+      <span class="amount orange">1</span>
+      <span class="unit">حبة وسط</span>
+      <span class="name">بطاطا مشوية أو مسلوقة</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="f-logo">
+    <div class="f-mark">ب</div>
+    <div>
+      <div style="color:#fff;font-weight:700;font-size:.9rem">أخصائية التغذية براءة الفراهيد</div>
+      <div style="font-size:.75rem;opacity:.7">Dietitian Baraah Alfaraheid</div>
+    </div>
+  </div>
+  <div class="links">
+    <a href="tel:+962779169692">📞 +962 77 916 9692</a>
+    <a href="mailto:dietitianbaraah@gmail.com">✉️ dietitianbaraah@gmail.com</a>
+    <a href="https://instagram.com/nutrihonor">📱 @nutrihonor</a>
+  </div>
+</footer>
+
+</body>
+</html>
